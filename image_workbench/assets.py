@@ -1224,7 +1224,7 @@ async def update_entry(request):
 
 
 async def subs(request):
-    """某个图库下的 TAB 列表（给「存为素材」弹窗的二级下拉用）。"""
+    """某个图库下的 TAB 列表（给「存为形象」弹窗的二级下拉用）。"""
     category = (request.query.get("category") or "").strip()
     if not category:
         return web.json_response({"ok": True, "subs": []})
