@@ -252,7 +252,7 @@ function injectStyle() {
     const style = document.createElement("style");
     style.id = "alili-api-style";
     style.textContent = `
-    /* 与「存为素材」「提示词库」同一套暗色板：底 #1e1f22、控件 #2a2c30、42px 高、圆角 7、正文 15px */
+    /* 与「存为形象」「提示词库」同一套暗色板：底 #1e1f22、控件 #2a2c30、42px 高、圆角 7、正文 15px */
     .alili-api-overlay{position:fixed;inset:0;z-index:10100;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.58);font:15px Arial,sans-serif}
     .alili-api-dialog{width:min(520px,calc(100vw - 32px));box-sizing:border-box;padding:17px 19px 16px;background:#1e1f22;color:#e3e3e3;border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 18px 48px rgba(0,0,0,.55)}
     .alili-api-head{display:flex;align-items:center;gap:8px;margin-bottom:13px;font-size:15px;font-weight:600}
