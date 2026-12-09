@@ -531,7 +531,7 @@ function createPanel(node) {
       .ghh3-prompt-tag-image{background:#35404a}
       .ghh3-prompt-media-token{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}
       .ghh3-prompt-media-preview{position:static;flex:0 0 26px;width:26px;height:26px;margin-left:.5em;margin-right:4px;box-sizing:border-box;border:1px solid rgba(255,255,255,.18);border-radius:5px;background:#2a2c30;object-fit:cover;display:inline-flex;overflow:hidden;vertical-align:middle;user-select:none}
-      /* 与「存为素材」弹窗(.als-dialog)同一套排版：17/19/16 留白、42px 控件、13px 标签、18px 按钮 */
+      /* 与「存为形象」弹窗(.als-dialog)同一套排版：17/19/16 留白、42px 控件、13px 标签、18px 按钮 */
       .ghh3-opt-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.58);font:13px/1.6 Arial,sans-serif}
       .ghh3-opt-dialog{width:min(520px,calc(100vw - 32px));box-sizing:border-box;background:#1e1f22;color:#e3e3e3;border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 18px 48px rgba(0,0,0,.55);padding:17px 19px 16px}
       .ghh3-opt-title{font-size:15px;font-weight:600;margin:0 0 13px;white-space:nowrap}

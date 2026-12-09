@@ -7,7 +7,7 @@ import { api } from "/scripts/api.js";
 //     这一行和输入口同一个水平线，标题栏只留节点名，不再被数量和路径占着
 //   - 画廊：单图大图 / 多图网格，每张底部显示分辨率（纯文字，无胶囊背景）
 //   - 右键任意图片 → 「复制图像文件」（后端把本地文件放进系统剪贴板）
-//   - 单图右上角 → 「存为素材」：选分类 / 填名字，直接从后端内存缓存写进素材库
+//   - 单图右上角 → 「存为形象」：选分类 / 填名字，直接从后端内存缓存写进素材库
 //     （分镜多图不显示；output 那份照常保存，两套落盘互不影响）
 //   - 没有自动保存开关、没有路径前缀弹窗
 // =============================================================================
@@ -129,7 +129,7 @@ function bindCopy(el, item) {
     });
 }
 
-// ---- 「存为素材」：从后端内存缓存直接写进素材库（不经过 output / 浏览器） ----
+// ---- 「存为形象」：从后端内存缓存直接写进素材库（不经过 output / 浏览器） ----
 async function fetchCategories() {
     try {
         const res = await api.fetchApi(ASSET_CATEGORIES_ROUTE);
@@ -208,7 +208,7 @@ async function openAssetDialog(item, button) {
 
     const mask = make("div"); mask.className = "als-mask"; mask.id = "alili-asset-mask";
     const dialog = make("div"); dialog.className = "als-dialog";
-    const title = make("h3", {}, "存为素材");
+    const title = make("h3", {}, "存为形象");
 
     // ---- 图库：一排按钮（图库不允许新建，所以没有「＋新建」，也没有标签文字）----
     const catField = make("div"); catField.className = "als-field";
@@ -507,7 +507,7 @@ function buildInlineView(item) {
         stage.appendChild(result);
         addResolution(stage, item.w && item.h ? item : { w: nw, h: nh });
         if (item.assetToken) {
-            const saveBtn = make("button", {}, "存为素材");
+            const saveBtn = make("button", {}, "存为形象");
             saveBtn.className = "als-asset-btn";
             saveBtn.title = "把这张图存进素材库（output 里那份照常保留）";
             saveBtn.addEventListener("pointerdown", e => e.stopPropagation());
