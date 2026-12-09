@@ -35,7 +35,7 @@ def _tensor_to_pil(tensor) -> Image.Image:
 
 # ==============================================================================
 # 素材入库的临时缓存：execute 时把**单张**出图编码成 PNG 字节留在内存，
-# 前端点「存为素材」→ 选分类 / 填名字 → POST 到 /alili/asset/import 直接写盘。
+# 前端点「存为形象」→ 选分类 / 填名字 → POST 到 /alili/asset/import 直接写盘。
 #
 # 刻意不读 output 里的文件、也不经过浏览器：两套命名空间互不相干，
 # 不存在「去 output 认哪一张」的重名风险，也没有浏览器缓存干扰。
@@ -121,7 +121,7 @@ class AliliSaveImage(io.ComfyNode):
     def execute(cls, images, filename_prefix=DEFAULT_PREFIX):
         metadata = _build_metadata(cls.hidden.prompt, cls.hidden.extra_pnginfo)
         results = _save_tensors(images, filename_prefix or DEFAULT_PREFIX, metadata)
-        # 只有单图才提供「存为素材」：分镜多图不参与素材入库
+        # 只有单图才提供「存为形象」：分镜多图不参与素材入库
         if len(images) == 1:
             results[0]["assetToken"] = _remember(images[0])
         return io.NodeOutput(ui={UI_IMAGES: results})
